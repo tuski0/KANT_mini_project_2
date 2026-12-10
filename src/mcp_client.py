@@ -18,3 +18,8 @@ async def request_salary_check(years_of_exp : int, expected_salary : int) -> dic
             if result.is_error or result.structured_content is None:
                 raise RuntimeError("연봉 MCP 응답을 받지 못했습니다.")
             return result.structured_content
+            
+            
+            
+    
+            

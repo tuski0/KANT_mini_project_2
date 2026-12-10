@@ -14,3 +14,4 @@ class CandidateScreeningState(TypedDict):
     final_decision : DecisionStatus # 최종 합의 판정
     interview_questions : list # 맞춤형 면접 질문 리스트
     notion_url : str # Notion 발행 URL
+    

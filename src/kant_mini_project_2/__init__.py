@@ -1,2 +1,4 @@
 def main() -> None:
-    print("Hello from kant-mini-project-2!")
+    from .cli import main as run
+
+    run()

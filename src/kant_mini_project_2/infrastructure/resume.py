@@ -1,12 +1,23 @@
 from langchain.chat_models import init_chat_model
 from langchain_community.document_loaders import PyMuPDFLoader
-
+import pymupdf
 from ..domain.screening import ResumeFacts
 
 
 def load_resume_text(pdf_path: str) -> str:
     pages = PyMuPDFLoader(file_path=pdf_path).load()
     return "\n".join(page.page_content for page in pages)
+
+def load_resume_text_from_bytes(pdf_bytes: bytes) -> str:
+    
+    with pymupdf.open(
+        stream=pdf_bytes,
+        filetype="pdf"
+    ) as doc:
+        return "\n".join(
+            page.get_text().strip()
+            for page in doc
+        )
 
 
 def extract_resume_facts(resume_text: str) -> dict:

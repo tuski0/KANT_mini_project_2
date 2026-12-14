@@ -7,6 +7,7 @@ from dotenv import load_dotenv
 from fastmcp import Client
 
 
+
 def create_notion_client() -> Client:
     load_dotenv()
     return Client(
@@ -77,6 +78,7 @@ async def test_notion_connection() -> None:
         print(f"Notion MCP 연결 성공 (도구 {len(tools)}개)")
         for tool in tools:
             print(f"- {tool.name}")
+            
 
 
 if __name__ == "__main__":
